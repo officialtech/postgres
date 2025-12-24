@@ -340,4 +340,60 @@ CREATE USER new_user WITH PASSWORD 'securePassword123!';
 
 Without the quotes, it would cause an error because PostgreSQL would not recognize the password as a string.
 
+
 ---
+# Why Single quotes not double quotes
+---
+
+In PostgreSQL, **you must use single quotes (`'`)** for string literals, including passwords, rather than double quotes (`"`).
+
+### Key Points:
+
+* **Single quotes (`'`)**: These are used to enclose string literals (like passwords, text, etc.).
+
+  * Example: `'password123'`
+
+* **Double quotes (`"`)**: These are used to enclose identifiers such as table names, column names, or usernames, but **only if they are case-sensitive or contain special characters**.
+
+  * Example: `"MyTable"` (for a case-sensitive or special character table name)
+
+### Why You Need Single Quotes for Strings:
+
+* **Single quotes** are the standard for defining string values in SQL syntax.
+
+  * Example: `CREATE USER new_user WITH PASSWORD 'password123';`
+* **Double quotes** are meant for identifiers, like table names, columns, and even user names, but are generally **case-sensitive**. They are used when you need to preserve a specific case or include special characters in the name (e.g., `CREATE TABLE "My Table" (id INT);`).
+
+### Example:
+
+* **Correct Password Syntax** (using single quotes):
+
+  ```sql
+  CREATE USER new_user WITH PASSWORD 'MyPassword123';
+  ```
+
+* **Incorrect Password Syntax** (using double quotes, will result in an error):
+
+  ```sql
+  CREATE USER new_user WITH PASSWORD "MyPassword123";  -- This is wrong
+  ```
+
+### When to Use Double Quotes (`"`)
+
+* **Double quotes** are necessary when you're dealing with **case-sensitive** identifiers or names that are otherwise treated as keywords.
+
+  * Example:
+
+    ```sql
+    CREATE TABLE "My Table" (id SERIAL PRIMARY KEY);
+    ```
+
+    Here, `"My Table"` ensures that the table name is treated as a single, case-sensitive string.
+
+### Conclusion:
+
+* **Always use single quotes** (`'`) for passwords and other string values.
+* Use double quotes (`"`) for **identifiers** (table names, column names) when necessary, especially if they include special characters or spaces.
+
+---
+
